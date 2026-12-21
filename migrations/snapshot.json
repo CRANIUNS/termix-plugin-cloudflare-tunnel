@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "tables": {
+    "tunnels": {
+      "columns": {
+        "id": {
+          "type": "id",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "type": "varchar",
+          "length": 120,
+          "notNull": true
+        },
+        "hostname": {
+          "type": "varchar",
+          "length": 255,
+          "notNull": true
+        },
+        "localPort": {
+          "type": "integer",
+          "notNull": true,
+          "unique": true
+        },
+        "cfClientId": {
+          "type": "varchar",
+          "length": 255
+        },
+        "cfClientSecret": {
+          "type": "text"
+        },
+        "autoStart": {
+          "type": "boolean",
+          "notNull": true,
+          "defaultValue": true
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "notNull": true,
+          "defaultNow": true
+        },
+        "updatedAt": {
+          "type": "timestamp",
+          "notNull": true,
+          "defaultNow": true
+        }
+      },
+      "indexes": []
+    }
+  }
+}

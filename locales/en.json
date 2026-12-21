@@ -1,0 +1,68 @@
+{
+  "plugin": {
+    "name": "Cloudflare Tunnels",
+    "description": "Bridge Cloudflare Tunnel SSH/TCP hostnames (wss://) to local loopback TCP ports inside Termix without installing cloudflared."
+  },
+  "tab": {
+    "title": "Cloudflare Tunnels",
+    "subtitle": "Configure your Termix SSH host to connect to 127.0.0.1:<port>.",
+    "refresh": "Refresh",
+    "add": "New Tunnel",
+    "emptyTitle": "No tunnels configured",
+    "emptyDescription": "Add a Cloudflare Tunnel hostname to expose it as a local loopback TCP port inside Termix.",
+    "loading": "Loading tunnels...",
+    "loadError": "Could not load tunnels.",
+    "actionError": "The action failed. Please check the tunnel configuration and try again.",
+    "copied": "Address copied to clipboard.",
+    "copyAddress": "Copy address",
+    "start": "Start",
+    "stop": "Stop",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete tunnel?",
+    "deleteDescription": "This stops the local bridge for {{name}} and removes its configuration.",
+    "status": {
+      "running": "Running",
+      "stopped": "Stopped",
+      "error": "Error"
+    },
+    "connections_one": "{{count}} connection",
+    "connections_other": "{{count}} connections",
+    "accessTokenConfigured": "Service Token",
+    "autoStartEnabled": "Auto-start",
+    "listenLabel": "Local endpoint",
+    "remoteLabel": "Upstream",
+    "lastErrorLabel": "Last error"
+  },
+  "form": {
+    "createTitle": "New Cloudflare Tunnel",
+    "editTitle": "Edit Tunnel",
+    "save": "Save",
+    "create": "Create Tunnel",
+    "cancel": "Cancel",
+    "nameLabel": "Name",
+    "namePlaceholder": "Northflank Harness",
+    "hostnameLabel": "Cloudflare Hostname",
+    "hostnamePlaceholder": "ssh.example.com",
+    "hostnameHelp": "Hostname routed to your SSH/TCP service via Cloudflare Tunnel (wss:// is added automatically).",
+    "portLabel": "Local Port",
+    "portHelp": "Loopback port on 127.0.0.1 (1024–65535). Point your Termix SSH host here.",
+    "autoStartLabel": "Auto-start bridge",
+    "autoStartDescription": "Start listening automatically when Termix starts.",
+    "accessSectionTitle": "Cloudflare Access Service Token (optional)",
+    "accessSectionDescription": "Only needed if your tunnel hostname is protected by a Cloudflare Access Service Auth policy.",
+    "clientIdLabel": "CF-Access-Client-Id",
+    "clientIdPlaceholder": "Optional Client ID",
+    "clientSecretLabel": "CF-Access-Client-Secret",
+    "clientSecretPlaceholder": "Optional Client Secret",
+    "clientSecretKeepPlaceholder": "Leave blank to keep existing secret",
+    "clearSecretLabel": "Remove saved Client Secret",
+    "validationError": "Please provide a valid name, hostname, and port (1024–65535)."
+  },
+  "permissions": {
+    "manage": {
+      "title": "Manage Cloudflare Tunnels",
+      "description": "Create, edit, start, stop, and delete local Cloudflare Tunnel TCP bridges."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Termix-SSH/Termix/main/scripts/authz/authz.schema.json",
+  "routes": {
+    "GET /plugin-api/cloudflare-tunnel/tunnels": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "note": "Lists configured Cloudflare Tunnel bridges and their live status"
+    },
+    "POST /plugin-api/cloudflare-tunnel/tunnels": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "body": {
+        "name": "authz-tunnel",
+        "hostname": "ssh.example.com",
+        "localPort": 22220,
+        "autoStart": false
+      }
+    },
+    "PUT /plugin-api/cloudflare-tunnel/tunnels/:id": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "params": { "id": "1" },
+      "body": {
+        "name": "authz-tunnel-updated"
+      }
+    },
+    "DELETE /plugin-api/cloudflare-tunnel/tunnels/:id": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "params": { "id": "1" }
+    },
+    "POST /plugin-api/cloudflare-tunnel/tunnels/:id/start": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "params": { "id": "1" }
+    },
+    "POST /plugin-api/cloudflare-tunnel/tunnels/:id/stop": {
+      "access": "admin",
+      "permission": "cloudflare-tunnel.manage",
+      "params": { "id": "1" }
+    }
+  }
+}

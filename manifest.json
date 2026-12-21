@@ -1,0 +1,57 @@
+{
+  "id": "cloudflare-tunnel",
+  "name": "Cloudflare Tunnels",
+  "version": "1.0.0",
+  "description": "Bridge Cloudflare Tunnel SSH/TCP hostnames (wss://) to local loopback TCP ports inside Termix without installing cloudflared.",
+  "author": {
+    "name": "craniuns"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/CRANIUNS/termix-plugin-cloudflare-tunnel",
+  "docs": "https://github.com/CRANIUNS/termix-plugin-cloudflare-tunnel/tree/main/docs",
+  "category": "Networking",
+  "icon": "Cloud",
+  "features": [
+    "Bridge Cloudflare Tunnel SSH/TCP hostnames to 127.0.0.1 ports",
+    "Optional Cloudflare Access Service Token headers (encrypted at rest)",
+    "Automatic WebSocket ping keepalive to prevent idle drops",
+    "Auto-start bridges on Termix startup and live status monitoring"
+  ],
+  "env": [],
+  "engine": {
+    "termix": ">=26.11.2-0",
+    "api": "^2.0.0"
+  },
+  "capabilities": [
+    "db:own",
+    "secrets:own",
+    "network:serve",
+    "network:sockets",
+    "ui:surface"
+  ],
+  "sandbox": {
+    "alwaysOn": true,
+    "schedules": [],
+    "events": []
+  },
+  "contributes": {
+    "tabs": [
+      {
+        "id": "cloudflare-tunnel",
+        "titleKey": "tab.title",
+        "icon": "Cloud",
+        "openFrom": ["rail"]
+      }
+    ],
+    "permissions": [
+      {
+        "name": "manage",
+        "titleKey": "permissions.manage.title",
+        "descriptionKey": "permissions.manage.description",
+        "defaultRoles": ["admin"]
+      }
+    ]
+  },
+  "locales": "locales",
+  "platforms": ["linux", "win32", "darwin"]
+}
